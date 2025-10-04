@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3 uid="uid://dnsk5nrap2by5"]
+
+[ext_resource type="PackedScene" uid="uid://7urgkrdeloof" path="res://scenes/player.tscn" id="1_2q6dc"]
+[ext_resource type="Script" uid="uid://wlx4tl1j636n" path="res://scripts/level.gd" id="1_w7c3h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w7c3h"]
+size = Vector2(18, 642)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w8frs"]
+size = Vector2(1170, 20)
+
+[sub_resource type="Curve2D" id="Curve2D_w7c3h"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -21, -17, 0, 0, 0, 0, -19, 674, 0, 0, 0, 0, 1169, 666, 0, 0, 0, 0, 1166, -27, 0, 0, 0, 0, -22, -17)
+}
+point_count = 5
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_w7c3h")
+
+[node name="player" parent="." instance=ExtResource("1_2q6dc")]
+position = Vector2(384, 216)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, 327)
+shape = SubResource("RectangleShape2D_w7c3h")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(1152, 326)
+shape = SubResource("RectangleShape2D_w7c3h")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(575, 0)
+shape = SubResource("RectangleShape2D_w8frs")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(576, 640)
+shape = SubResource("RectangleShape2D_w8frs")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[node name="Path2D" type="Path2D" parent="."]
+curve = SubResource("Curve2D_w7c3h")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D"]
+unique_name_in_owner = true
+position = Vector2(-21, -17)
+rotation = 1.5679
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
